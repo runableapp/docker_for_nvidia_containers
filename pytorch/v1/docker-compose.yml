@@ -1,0 +1,23 @@
+services:
+  pytorch:
+# comment out build to use prebuilt image
+#    build: .
+    image: nvidia-pytorch-jupyter:20250928
+    container_name: nvidia-pytorch
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ~/workspace/cuda-pytorch:/workspace
+    ports:
+      - "8889:8888"   # jupyter lab
+      - "8188:8188"   # ComfyUI
+      - "7860:7860"   # Stable Diffusion WebUI, or gradio web UI
+    environment:
+      - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+

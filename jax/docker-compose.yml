@@ -1,0 +1,22 @@
+services:
+  jax:
+    build: .
+    image: nvidia-jax-jupyter:25.08-maxtext-py3
+    container_name: nvidia-jax
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ~/workspace/cuda-jax:/workspace
+    shm_size: 1g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    ports:
+      - "8890:8888"

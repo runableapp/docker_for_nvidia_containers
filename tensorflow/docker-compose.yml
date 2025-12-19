@@ -1,0 +1,22 @@
+services:
+  tensorflow:
+    build: .
+    image: nvidia-tensorflow-jupyter:25.02-tf2-py3-igpu
+    container_name: nvidia-tensorflow
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ~/workspace/cuda-tensorflow:/workspace
+    shm_size: 1g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    ports:
+      - "8888:8888"

@@ -1,0 +1,23 @@
+services:
+  tensorflow-vnc:
+    build: .
+    image: nvidia-tensorflow-vnc-jupyter:25.02-tf2-py3-igpu
+    container_name: nvidia-tensorflow-vnc
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ~/workspace/cuda-tensorflow:/workspace
+    shm_size: 1g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    ports:
+      - "8891:8888"   # jupyter lab
+      - "5900:5900"   # VNC

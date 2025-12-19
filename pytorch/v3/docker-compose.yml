@@ -1,0 +1,16 @@
+services:
+  pytorch:
+    build: .
+    image: nvidia-pytorch
+    container_name: pytorch
+    runtime: nvidia
+    volumes:
+      - ~/workspace/cuda-pytorch:/workspace
+      - /data/learn/udacity-deeplearning:/deeplearning
+    ports:
+      - "8890:8888"   # jupyter lab
+      - "8188:8188"   # ComfyUI
+      - "7860:7860"   # Stable Diffusion WebUI, or gradio web UI
+      - "5900:5900"   # VNC
+    environment:
+      - PYTORCH_ALLOC_CONF=expandable_segments:True

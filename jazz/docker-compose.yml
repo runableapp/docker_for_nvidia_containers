@@ -1,0 +1,14 @@
+services:
+  jaaz:
+    build: .
+    container_name: jaaz
+    ports:
+      - "5173:5173"
+      - "8000:8000"
+    environment:
+      - OLLAMA_URL=http://host.docker.internal:11434    # seems like this doesn't do anything
+      - OLLAMA_HOST=http://host.docker.internal:11434   # same. use app's setting to change.
+      - COMFYUI_ENABLED=false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+#    restart: unless-stopped
